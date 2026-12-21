@@ -10,7 +10,7 @@ Group=audiobookshelf
 Environment=ABS_PORT=13378
 Environment=ABS_CONFIG_PATH=/var/lib/audiobookshelf/config
 Environment=ABS_METADATA_PATH=/var/lib/audiobookshelf/metadata
-ExecStart=/usr/bin/audiobookshelf
+ExecStart=/usr/bin/audiobookshelf --port ${ABS_PORT} --config ${ABS_CONFIG_PATH} --metadata ${ABS_METADATA_PATH}
 Restart=on-failure
 RestartSec=5
 NoNewPrivileges=true

@@ -29,10 +29,14 @@ docker run --rm \
   -v "$SRC:/src" \
   -w /src \
   "$IMAGE" bash -Eeuo pipefail -c '
-    cd /src/client
-    npm ci --unsafe-perm=true
-    npm run generate
-    rm -rf node_modules
+    if [[ -f /src/scripts/fetch-client-react-runtime.js ]]; then
+      node /src/scripts/fetch-client-react-runtime.js --out /src/client-react
+    else
+      cd /src/client
+      npm ci --unsafe-perm=true
+      npm run generate
+      rm -rf node_modules
+    fi
 
     cd /src
     npm ci --include=dev --ignore-scripts --unsafe-perm=true
@@ -80,3 +84,6 @@ file "$DIST/audiobookshelf" | grep -Eq 'ARM aarch64|ARM64|aarch64' || {
 }
 
 mv "$DIST/audiobookshelf" "$DIST/audiobookshelf-${VERSION}-linux-arm64"
+if [[ -d "$SRC/client-react" ]]; then
+  cp -a "$SRC/client-react" "$DIST/client-react"
+fi

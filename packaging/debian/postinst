@@ -14,6 +14,10 @@ install -d -o audiobookshelf -g audiobookshelf -m 0750 \
   /var/lib/audiobookshelf/config \
   /var/lib/audiobookshelf/metadata
 
+if [ -d /var/lib/audiobookshelf/client-react ]; then
+  chown -R audiobookshelf:audiobookshelf /var/lib/audiobookshelf/client-react
+fi
+
 if command -v systemctl >/dev/null 2>&1; then
   systemctl daemon-reload || true
   systemctl enable audiobookshelf.service >/dev/null 2>&1 || true

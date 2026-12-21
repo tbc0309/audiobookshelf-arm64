@@ -8,6 +8,8 @@
 - `audiobookshelf_<版本>_arm64.deb`：Debian/Ubuntu ARM64 安装包
 - `.tar.gz` 压缩包和 `SHA256SUMS`
 
+从 Audiobookshelf v3 开始，React 客户端必须与服务端程序配套使用。请下载完整 `.tar.gz` 或 `.deb`，其中包含 `client-react/` 运行时；单独下载二进制文件无法启动 v3。
+
 > 非 Audiobookshelf 官方项目。源码来自 `advplyr/audiobookshelf`，请遵守其 GPL-3.0 许可证。
 
 ## 自动构建
@@ -58,10 +60,11 @@ sudo systemctl restart audiobookshelf
 
 ```bash
 chmod +x audiobookshelf-<版本>-linux-arm64
-ABS_PORT=13378 \
-ABS_CONFIG_PATH=/volume1/@appdata/audiobookshelf/config \
-ABS_METADATA_PATH=/volume1/@appdata/audiobookshelf/metadata \
-./audiobookshelf-<版本>-linux-arm64
+REACT_CLIENT_PATH="$PWD/client-react" \
+./audiobookshelf-<版本>-linux-arm64 \
+  --port 13378 \
+  --config /volume1/@appdata/audiobookshelf/config \
+  --metadata /volume1/@appdata/audiobookshelf/metadata
 ```
 
 目标机器执行 `uname -m` 应显示 `aarch64`。若出现 `GLIBC_x.xx not found`，说明 `pkg` 使用的 Node ARM64 runtime 与目标 DSM 的 glibc 不兼容，而不是文件架构错误。

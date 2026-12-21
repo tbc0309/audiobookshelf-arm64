@@ -16,6 +16,12 @@ mkdir -p "$PKGROOT/DEBIAN" "$PKGROOT/usr/bin" \
   "$PKGROOT/var/lib/audiobookshelf/metadata"
 
 install -m 0755 "$BINARY" "$PKGROOT/usr/bin/audiobookshelf"
+if [[ -d "$DIST/client-react" ]]; then
+  cp -a "$DIST/client-react" "$PKGROOT/var/lib/audiobookshelf/client-react"
+  mkdir -p "$PKGROOT/lib/systemd/system/audiobookshelf.service.d"
+  printf '[Service]\nEnvironment=REACT_CLIENT_PATH=/var/lib/audiobookshelf/client-react\n' \
+    > "$PKGROOT/lib/systemd/system/audiobookshelf.service.d/react-client.conf"
+fi
 install -m 0644 "$ROOT/packaging/debian/audiobookshelf.service" \
   "$PKGROOT/lib/systemd/system/audiobookshelf.service"
 install -m 0755 "$ROOT/packaging/debian/postinst" "$PKGROOT/DEBIAN/postinst"
